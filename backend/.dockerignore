@@ -1,0 +1,5 @@
+target/
+.localdb/
+.env
+*.log
+HELP.md

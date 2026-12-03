@@ -1,0 +1,20 @@
+# Secretos (también en backend/.gitignore, por si acaso)
+.env
+!.env.example
+
+# Herramientas del editor y de Claude Code: no son parte del proyecto
+.claude/
+.agents/
+.impeccable/
+frontend/.impeccable/
+.metals/
+.vscode/
+.idea/
+.github/modernize/
+skills-lock.json
+
+# Referencias visuales de otras webs (no son nuestras); solo se versiona el logo original
+visual-ferences/*
+!visual-ferences/LOGO-DADBARBER.png
+
+*.log

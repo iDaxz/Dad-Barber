@@ -1,0 +1,108 @@
+@import '@fontsource-variable/bodoni-moda';
+@import '@fontsource/cinzel-decorative/latin-700.css';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+
+@theme {
+  --color-ebano: #14100d;
+  --color-humo: #1e1814;
+  --color-humo-2: #29211b;
+  --color-nogal: #5a3a24;
+  --color-nogal-2: #4a2f1d;
+  --color-roble: #c9a57b;
+  --color-roble-2: #dcbd96;
+  --color-laton: #b08a4a;
+  --color-crema: #f1e8da;
+  --color-crema-2: #e6dac7;
+  --color-piedra: #a99b88;
+  --color-tinta: #1e1a16;
+  --color-libre: #2f6b4a;
+
+  --font-display: 'Bodoni Moda Variable', 'Bodoni 72', 'Didot', serif;
+  --font-deco: 'Cinzel Decorative', 'Bodoni Moda Variable', serif;
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ebano);
+    color: var(--color-crema);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scrollbar-color: var(--color-nogal) var(--color-ebano);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--color-roble);
+    color: var(--color-tinta);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-roble);
+    outline-offset: 3px;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Estado de carga de las fotos: un brillo cálido que cruza el marco */
+@keyframes photo-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.photo-shimmer {
+  background: linear-gradient(100deg, transparent 20%, rgba(201, 165, 123, 0.09) 50%, transparent 80%);
+  animation: photo-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes step-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+/* Poste de barbero: las franjas suben en bucle; un periodo = dos franjas (88px) */
+@keyframes pole-climb {
+  to {
+    transform: translate3d(0, -88px, 0);
+  }
+}
+.pole-stripes {
+  animation: pole-climb 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-shimmer,
+  .pole-stripes {
+    animation: none;
+  }
+}
